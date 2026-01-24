@@ -1,26 +1,28 @@
-# Project One
-This first project after a long time# Chakveta – ATM Simulator
+# Chakveta's ATM Simulator
 
-## Overview
-Chakveta-ATM-Simulator is a console-based ATM simulator developed in C# to demonstrate core programming fundamentals, clean control flow, and reliable user input handling.
-
-This project represents my return to active software development and serves as a foundation for more complex systems.
+A clean, console-based ATM application written in C# to refresh and strengthen my programming skills after a period away from coding.  
+The project simulates essential banking operations with proper input validation, object-oriented design, and persistent storage so that changes (PIN and balance) are retained between sessions.
 
 ## Key Features
-- Secure PIN-based authentication  
-- Balance inquiry 
-- Taking Loan
-- Personalized Space 
-- Cash withdrawal and deposit operations  
-- Input validation and basic error handling  
+- Secure PIN-based login with a 3-attempt limit
+- View current account balance
+- Deposit funds (positive amounts only)
+- Withdraw funds (with sufficient balance check)
+- Request a loan (range: 1,000 – 50,000 GEL, with confirmation step)
+- Change PIN (requires verification of the old PIN)
+- **Persistent storage**: PIN and balance are saved to a simple text file (`save.txt`) and automatically loaded on startup
 
-## Technical Details
-- Language: C#  
-- Application Type: Console Application  
-- Focus Areas: program structure, logic flow, and defensive input handling  
+## Technical Highlights & Improvements
+- Refactored from a single-file prototype into a well-organized structure:
+  - `Models/User.cs` for data representation
+  - `Services/ATM.cs` for business logic and user interaction
+- Applied core OOP principles: encapsulation, properties, constructors, and methods
+- Replaced unsafe `int.Parse` with `int.TryParse` / `decimal.TryParse` for robust input handling
+- Resolved property access issues by using `internal set` where appropriate
+- Implemented basic file I/O for persistence (save after every change, load on initialization)
+- Eliminated duplicate logic and improved code clarity and maintainability
 
-## Motivation
-The goal of this project was to re-establish strong fundamentals and build disciplined coding habits before scaling into larger, more advanced applications.
-
-## Status
-🚧 Future improvements planned  
+## How to Run
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/atm-simulator.git
